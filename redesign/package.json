@@ -1,0 +1,14 @@
+{
+  "name": "kenjoy-redesign",
+  "version": "0.3.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "start": "node cli.mjs serve 7411",
+    "cli": "node cli.mjs",
+    "mcp": "node mcp.mjs"
+  },
+  "dependencies": {
+    "serialport": "^13.0.0"
+  }
+}

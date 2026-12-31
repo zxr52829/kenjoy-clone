@@ -1,0 +1,3 @@
+Premain-Class: KenjoyMcpAgent
+Agent-Class: KenjoyMcpAgent
+Can-Redefine-Classes: false

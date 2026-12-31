@@ -1,0 +1,37 @@
+# ===== 个人数据 / 授权 / 本地运行状态 =====
+origin/
+clean_jre/
+cleanhome/
+fakehome/
+emptyhome/
+samples/
+tmp/
+tmp_*/
+*.log
+*.err
+*.pid
+shot*.png
+redesign_shot*.png
+crop_*.png
+jdb_*.txt
+javac.*.args
+*.tampered
+
+# ===== 原版程序、解密/反编译产物（版权属原作者，不入库） =====
+core_dec/
+core_dec2.jar
+classes_safe/
+src_all/
+src_cfr/
+src_plain/
+src_dec/
+
+# ===== 构建产物 / 第三方工具 =====
+*.jar
+*.class
+tools/out/
+tools/out21/
+mcp-agent/out/
+redesign/node_modules/
+redesign/state.json
+redesign/server.pid

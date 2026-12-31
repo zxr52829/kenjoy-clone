@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>奎享雕刻 · 重制版</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- 顶部：品牌 + 菜单 -->
+<header class="topbar">
+  <div class="brand">
+    <img src="assets/icons/icon_kvenjoy_32.png" alt="logo" width="24" height="24">
+    <span class="brand-name">奎享雕刻</span>
+    <span class="brand-tag">重制版</span>
+    <span class="brand-sub" id="machineTag">默认Grbl机器</span>
+  </div>
+  <nav class="menubar" id="menubar"></nav>
+</header>
+
+<!-- 主区：左 / 中 / 右 -->
+<main class="app">
+  <!-- 左侧：模块 + 参数 -->
+  <aside class="side-left">
+    <div class="panel">
+      <div class="panel-title">模块</div>
+      <div class="module-list" id="moduleList"></div>
+    </div>
+    <div class="actions">
+      <button id="btnUpdate" class="btn btn-primary"><img src="assets/icons/apply.png" alt="">更新</button>
+      <button id="btnPdf" class="btn ghost" disabled><img src="assets/icons/pdf.png" alt="">PDF页</button>
+    </div>
+    <div class="panel params-panel">
+      <div class="panel-title" id="paramsTitle">参数</div>
+      <div id="params" class="params"></div>
+    </div>
+  </aside>
+
+  <!-- 中间：画布 -->
+  <section class="workspace">
+    <canvas id="canvas"></canvas>
+    <div class="canvas-hint" id="canvasHint">未打开文件</div>
+  </section>
+
+  <!-- 右侧：机器控制 -->
+  <aside class="side-right">
+    <div class="panel">
+      <div class="panel-title">连接</div>
+      <div class="row">
+        <label>端口</label>
+        <select id="portSel"><option>COM3</option><option>COM1</option><option>COM4</option><option>COM5</option></select>
+        <button class="btn mini" id="btnRefresh">刷新</button>
+      </div>
+      <div class="row">
+        <label>波特率</label>
+        <select id="baudSel"><option>9600</option><option selected>115200</option><option>250000</option></select>
+        <button class="btn mini" id="btnConnect">连接</button>
+      </div>
+    </div>
+
+    <div class="panel">
+      <div class="panel-title">控制</div>
+      <div class="dpad">
+        <button class="btn d" data-jog="y+">Y+</button>
+        <button class="btn d" data-jog="x-">X-</button>
+        <button class="btn d center" id="btnHome" title="回原点"><img src="assets/icons/home.png" alt=""></button>
+        <button class="btn d" data-jog="x+">X+</button>
+        <button class="btn d" data-jog="y-">Y-</button>
+      </div>
+      <div class="row">
+        <label>点动距离</label>
+        <select id="jogSel"><option>0.1</option><option>1</option><option selected>5</option><option>10</option><option>50</option><option>100</option></select>
+      </div>
+      <div class="grid2">
+        <button class="btn" id="btnPenUp">抬笔</button>
+        <button class="btn" id="btnPenDown">落笔</button>
+        <button class="btn" id="btnMotorOff">关闭电机</button>
+        <button class="btn" id="btnSetZero">设置原点</button>
+        <button class="btn" id="btnMechHome">机械原点</button>
+        <button class="btn" id="btnClearAlarm">解除警报</button>
+        <button class="btn" id="btnReset">复位</button>
+      </div>
+    </div>
+
+    <div class="panel">
+      <div class="panel-title">书写</div>
+      <div class="row">
+        <span class="file-label" id="fileLabel">已打开文件：—</span>
+        <button class="btn mini" id="btnOpen">打开</button>
+      </div>
+      <div class="row">
+        <button class="btn mini" id="btnClear">清除</button>
+        <button class="btn mini" id="btnPreview">预览</button>
+      </div>
+      <div class="row">
+        <label>份数</label>
+        <input id="copies" class="inp" type="number" min="1" value="1">
+        <button class="btn mini" id="btnCopies">确定</button>
+        <button class="btn mini" id="btnClearList">清空</button>
+      </div>
+      <div class="joblist" id="jobList"></div>
+      <div class="row wrap">
+        <button class="btn mini" id="btnPageCur">当前页面</button>
+        <button class="btn mini" id="btnPageAll">全部页面</button>
+        <button class="btn mini" id="btnPageRange">范围页面</button>
+        <button class="btn mini" id="btnLocal">本地磁盘</button>
+      </div>
+      <div class="row">
+        <button class="btn btn-primary grow" id="btnWrite">书写</button>
+        <button class="btn grow" id="btnPause">暂停</button>
+        <button class="btn grow" id="btnStop">终止</button>
+      </div>
+      <div class="times">
+        <span>预计时间：<b id="eta">--:--</b></span>
+        <span>已用时间：<b id="elapsed">00:00</b></span>
+      </div>
+      <div class="progress"><div class="progress-bar" id="progressBar"></div></div>
+      <div class="status" id="status">Status: 未连接</div>
+    </div>
+  </aside>
+</main>
+
+<!-- 底部：旋转缩放 + 固件版本 -->
+<footer class="statusbar">
+  <button class="btn mini" id="btnRot90">旋转90°</button>
+  <button class="btn mini" id="btnRot180">旋转180°</button>
+  <span class="zoom-wrap">
+    <label>缩放</label>
+    <select id="zoomSel" class="inp">
+      <option>0.1</option><option>0.2</option><option>0.5</option><option selected>1</option>
+      <option>1.2</option><option>1.5</option><option>2</option>
+    </select>
+  </span>
+  <span class="firmware" id="firmware">固件版本：—</span>
+</footer>
+
+<!-- 模态框容器 -->
+<div class="modal-mask" id="modalMask" hidden>
+  <div class="modal" role="dialog" aria-modal="true">
+    <div class="modal-head"><span id="modalTitle"></span><button class="btn mini" id="modalClose">关闭</button></div>
+    <div class="modal-body" id="modalBody"></div>
+  </div>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>
